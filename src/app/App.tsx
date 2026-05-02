@@ -1,4 +1,5 @@
 import { Navbar }              from './components/Navbar';
+import { CursorGlow }           from './components/CursorGlow';
 import { HeroSection }          from './components/HeroSection';
 import { MainProjectSection }   from './components/MainProjectSection';
 import { HowItWorksSection }    from './components/HowItWorksSection';
@@ -11,6 +12,9 @@ import { ContactSection }       from './components/ContactSection';
 export default function App() {
   return (
     <div className="min-h-screen bg-black text-white">
+
+      {/* Cursor spotlight — renders above everything, pointer-events: none */}
+      <CursorGlow />
 
       <Navbar />
 

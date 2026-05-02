@@ -5,3 +5,21 @@ html {
 * {
   box-sizing: border-box;
 }
+
+/* ─────────────────────────────────────────
+   Hero heading: gradient breathes L → R
+───────────────────────────────────────── */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% center; }
+  50%       { background-position: 100% center; }
+}
+
+/* ─────────────────────────────────────────
+   Shimmer sweep / data-flow connector:
+   element slides from -100% to +100%
+   (parent must be overflow-hidden)
+───────────────────────────────────────── */
+@keyframes slide-x {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100%); }
+}

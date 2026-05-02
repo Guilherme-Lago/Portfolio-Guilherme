@@ -9,20 +9,24 @@ interface ContactLink {
   description: string;
   href: string;
   isEmail?: boolean;
+  /** Optional pill shown inside the card to visually separate similar entries */
+  tag?: { text: string; color: 'blue' | 'purple' | 'slate' };
 }
 
 const LINKS: ContactLink[] = [
   {
     Icon: Github,
-    label: 'GitHub — Projetos Profissionais',
+    label: 'GitHub (Projetos Profissionais)',
     description: 'Projetos reais, plataformas e portfólio técnico',
     href: 'https://github.com/Guilherme-Lago',
+    tag: { text: 'Principal', color: 'blue' },
   },
   {
     Icon: Github,
-    label: 'GitHub — Labs & Experimentos',
+    label: 'GitHub (Labs & Experimentos)',
     description: 'Protótipos, estudos e explorações técnicas',
     href: 'https://github.com/ZontekServicos',
+    tag: { text: 'Labs', color: 'purple' },
   },
   {
     Icon: Linkedin,
@@ -38,6 +42,12 @@ const LINKS: ContactLink[] = [
     isEmail: true,
   },
 ];
+
+const TAG_STYLES = {
+  blue:   'bg-blue-600/12 border-blue-500/25 text-blue-400',
+  purple: 'bg-purple-600/12 border-purple-500/25 text-purple-400',
+  slate:  'bg-white/6 border-white/15 text-white/50',
+} as const;
 
 export function ContactSection() {
   return (
@@ -57,7 +67,7 @@ export function ContactSection() {
 
         {/* Cards grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {LINKS.map(({ Icon, label, description, href, isEmail }, i) => (
+          {LINKS.map(({ Icon, label, description, href, isEmail, tag }, i) => (
             <motion.a
               key={href}
               href={href}
@@ -79,9 +89,18 @@ export function ContactSection() {
 
               {/* Text */}
               <div className="flex-1 min-w-0">
-                <p className="text-white font-medium leading-snug mb-1 group-hover:text-white transition-colors">
-                  {label}
-                </p>
+                <div className="flex items-center gap-2 mb-1 flex-wrap">
+                  <p className="text-white font-medium leading-snug">
+                    {label}
+                  </p>
+                  {tag && (
+                    <span
+                      className={`inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-semibold tracking-wide flex-shrink-0 ${TAG_STYLES[tag.color]}`}
+                    >
+                      {tag.text}
+                    </span>
+                  )}
+                </div>
                 <p className="text-white/45 text-sm leading-relaxed group-hover:text-white/65 transition-colors truncate">
                   {description}
                 </p>

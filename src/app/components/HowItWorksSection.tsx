@@ -56,8 +56,17 @@ export function HowItWorksSection() {
           {/* Ambient glow */}
           <div className="absolute inset-0 bg-gradient-to-br from-blue-600/[0.04] to-transparent pointer-events-none" />
 
-          {/* Connector line (desktop only) — spans icon centers */}
-          <div className="hidden md:block absolute top-[5.5rem] left-[calc(12.5%+1.75rem)] right-[calc(12.5%+1.75rem)] h-px bg-gradient-to-r from-blue-500/20 via-blue-400/40 to-blue-500/20 pointer-events-none" />
+          {/* Connector line (desktop only) — animated data-flow pulse */}
+          <div className="hidden md:block absolute top-[5.5rem] left-[calc(12.5%+1.75rem)] right-[calc(12.5%+1.75rem)] h-px pointer-events-none overflow-hidden">
+            {/* static base */}
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-500/20 to-transparent" />
+            {/* moving light */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-400/70 to-transparent"
+              style={{ animation: 'slide-x 2.8s linear infinite' }}
+            />
+          </div>
 
           <div className="relative grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-6">
             {STEPS.map((step, i) => (
