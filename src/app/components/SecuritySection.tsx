@@ -1,6 +1,7 @@
 import { Shield, Lock, CheckCircle, Server } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { LucideIcon } from 'lucide-react';
+import { fadeUp } from '../lib/motion';
 
 interface SecurityCard {
   icon: LucideIcon;
@@ -36,18 +37,9 @@ const CARDS: SecurityCard[] = [
   },
 ];
 
-function fadeUp(delay = 0) {
-  return {
-    initial: { opacity: 0, y: 24 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-80px' },
-    transition: { duration: 0.55, delay, ease: 'easeOut' },
-  } as const;
-}
-
 export function SecuritySection() {
   return (
-    <section className="container mx-auto px-6 py-24">
+    <section id="security" className="container mx-auto px-6 py-24">
       <div className="max-w-6xl mx-auto">
 
         {/* Heading */}
@@ -56,7 +48,7 @@ export function SecuritySection() {
             Confiabilidade
           </span>
           <h2 className="text-4xl mt-4 mb-4 font-medium">Arquitetura &amp; Segurança</h2>
-          <p className="text-white/55 text-lg max-w-xl">
+          <p className="text-white/55 text-lg max-w-xl leading-relaxed">
             Cada camada da aplicação é construída com práticas defensivas desde o início.
           </p>
         </motion.div>
@@ -67,13 +59,12 @@ export function SecuritySection() {
             <motion.div
               key={card.title}
               {...fadeUp(i * 0.1)}
-              className="group relative bg-white/3 border border-white/8 rounded-2xl p-7 hover:border-blue-500/25 hover:bg-white/5 transition-all duration-300 overflow-hidden"
+              className="group relative bg-white/[0.03] border border-white/8 rounded-2xl p-7 hover:border-blue-500/25 hover:bg-white/5 transition-all duration-300 overflow-hidden"
             >
-              {/* glow */}
               <div className="absolute top-0 right-0 w-32 h-32 bg-blue-600/8 blur-3xl rounded-full pointer-events-none group-hover:bg-blue-600/14 transition-all duration-500" />
 
               <div className="relative flex items-start gap-4">
-                <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-blue-600/12 border border-blue-500/20 flex items-center justify-center group-hover:bg-blue-600/20 transition-colors duration-300">
+                <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-blue-600/12 border border-blue-500/20 flex items-center justify-center group-hover:bg-blue-600/22 transition-colors duration-300">
                   <card.icon className="w-5 h-5 text-blue-400" />
                 </div>
                 <div className="flex-1 min-w-0">

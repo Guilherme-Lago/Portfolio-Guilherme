@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { fadeUp } from '../lib/motion';
 import { ProjectCard } from './ProjectCard';
 
 const PROJECTS = [
@@ -24,18 +25,9 @@ const PROJECTS = [
   },
 ] as const;
 
-function fadeUp(delay = 0) {
-  return {
-    initial: { opacity: 0, y: 24 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-80px' },
-    transition: { duration: 0.55, delay, ease: 'easeOut' },
-  } as const;
-}
-
 export function OtherProjectsSection() {
   return (
-    <section className="container mx-auto px-6 py-24">
+    <section id="outros" className="container mx-auto px-6 py-24">
       <div className="max-w-6xl mx-auto">
 
         <motion.div {...fadeUp()} className="mb-12">

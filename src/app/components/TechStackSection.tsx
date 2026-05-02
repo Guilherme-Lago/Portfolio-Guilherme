@@ -1,28 +1,20 @@
 import { Code2, Database, Layout, Wrench } from 'lucide-react';
 import { motion } from 'motion/react';
+import { fadeUp } from '../lib/motion';
 import { Badge } from './Badge';
 
 const CORE = ['Node.js', 'PostgreSQL', 'Prisma'];
 
 const ADDITIONAL = [
-  { label: 'Backend',       Icon: Code2,     items: ['Python', 'Express', 'FastAPI'] },
-  { label: 'Banco de Dados', Icon: Database,  items: ['MongoDB', 'Redis', 'MySQL'] },
-  { label: 'Frontend',      Icon: Layout,    items: ['React', 'Next.js', 'Tailwind'] },
-  { label: 'Ferramentas',   Icon: Wrench,    items: ['Docker', 'Git', 'Postman'] },
+  { label: 'Backend',        Icon: Code2,    items: ['Python', 'Express', 'FastAPI'] },
+  { label: 'Banco de Dados', Icon: Database, items: ['MongoDB', 'Redis', 'MySQL'] },
+  { label: 'Frontend',       Icon: Layout,   items: ['React', 'Next.js', 'Tailwind'] },
+  { label: 'Ferramentas',    Icon: Wrench,   items: ['Docker', 'Git', 'Postman'] },
 ] as const;
-
-function fadeUp(delay = 0) {
-  return {
-    initial: { opacity: 0, y: 24 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-80px' },
-    transition: { duration: 0.55, delay, ease: 'easeOut' },
-  } as const;
-}
 
 export function TechStackSection() {
   return (
-    <section className="container mx-auto px-6 py-24">
+    <section id="stack" className="container mx-auto px-6 py-24">
       <div className="max-w-6xl mx-auto">
 
         <motion.div {...fadeUp()} className="mb-16">
@@ -30,7 +22,7 @@ export function TechStackSection() {
             Tecnologias
           </span>
           <h2 className="text-4xl mt-4 mb-3 font-medium">Stack Tecnológica</h2>
-          <p className="text-white/55 text-lg">
+          <p className="text-white/55 text-lg leading-relaxed">
             Ferramentas que utilizo para construir sistemas escaláveis e orientados a dados.
           </p>
         </motion.div>

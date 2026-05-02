@@ -51,7 +51,7 @@ export function HeroSection() {
             <PlayCircle className="w-4 h-4" />
             Ver Demo
           </Button>
-          <Button variant="secondary" href="https://github.com/Zontek">
+          <Button variant="secondary" href="https://github.com/Guilherme-Lago">
             <Github className="w-4 h-4" />
             GitHub
           </Button>

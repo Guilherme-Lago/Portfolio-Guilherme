@@ -1,6 +1,7 @@
 import { TrendingUp, Users, Target, BarChart3 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Badge } from './Badge';
+import { fadeUp } from '../lib/motion';
 import imagePrimary   from '../../imports/image-1.png';
 import imageSecondary from '../../imports/image.png';
 import imageTertiary  from '../../imports/image-3.png';
@@ -13,15 +14,6 @@ const FEATURES = [
 ] as const;
 
 const STACK = ['Node.js', 'Prisma', 'PostgreSQL', 'APIs Externas', 'TypeScript'];
-
-function fadeUp(delay = 0) {
-  return {
-    initial: { opacity: 0, y: 28 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-80px' },
-    transition: { duration: 0.6, delay, ease: 'easeOut' },
-  } as const;
-}
 
 export function MainProjectSection() {
   return (
